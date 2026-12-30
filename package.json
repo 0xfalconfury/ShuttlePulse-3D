@@ -1,0 +1,29 @@
+{
+  "name": "shuttlepulse-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace @shuttlepulse/shared",
+    "test:shared": "npm run test --workspace @shuttlepulse/shared",
+    "typecheck:shared": "npm run typecheck --workspace @shuttlepulse/shared",
+    "verify:shared": "npm run typecheck:shared && npm run test:shared && npm run build:shared",
+    "dev:server": "npm run dev --workspace @shuttlepulse/server",
+    "build:server": "npm run build --workspace @shuttlepulse/server",
+    "test:server": "npm run test --workspace @shuttlepulse/server",
+    "typecheck:server": "npm run typecheck --workspace @shuttlepulse/server",
+    "verify:server": "npm run typecheck:server && npm run test:server && npm run build:server",
+    "dev:client": "npm run dev --workspace @shuttlepulse/client",
+    "build:client": "npm run build --workspace @shuttlepulse/client",
+    "typecheck:client": "npm run typecheck --workspace @shuttlepulse/client",
+    "verify": "npm run verify:shared && npm run verify:server && npm run typecheck:client && npm run build:client"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}
